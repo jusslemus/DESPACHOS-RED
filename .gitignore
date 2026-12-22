@@ -1,0 +1,14 @@
+# Configuración y credenciales locales
+.env
+.env.*
+!.env.example
+
+# Dependencias y archivos generados
+node_modules/
+dist/
+coverage/
+
+# Archivos locales del editor y sistema
+.vscode/
+Thumbs.db
+.DS_Store
