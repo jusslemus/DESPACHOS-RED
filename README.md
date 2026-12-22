@@ -1,26 +1,18 @@
 # Despachos RED
 
-Prototipo de seguimiento y autorización de solicitudes de traslado para Red Intelfon Guatemala.
+Aplicación web para consultar y autorizar solicitudes de traslado. El frontend usa Vite, JavaScript y Supabase.
 
-## Abrir el prototipo
+## Inicio local
 
-Abra `despachos-red.html` en un navegador o utilice Live Server desde Visual Studio Code. No es necesario instalar dependencias ni configurar Node.js.
+1. Instala Node.js y ejecuta `npm install`.
+2. Copia `.env.example` como `.env` y completa la URL y la clave publishable o anon de Supabase. No uses claves secret ni service_role.
+3. Ejecuta `npm run dev` y abre la dirección indicada por Vite.
+4. Inicia sesión con un usuario activo que tenga perfil en Supabase.
 
-## Estructura
+Vite incluye la URL y clave publicable en los archivos que se envían al navegador. Las claves privadas y contraseñas nunca deben ponerse allí. `.env` se excluye de Git.
 
-- `despachos-red.html`: estructura y pantalla principal.
-- `css/styles.css`: estilos de la aplicación.
-- `js/app.js`: datos de ejemplo, navegación y acciones del prototipo.
+## Estado
 
-## Funcionalidades de demostración
+La aplicación consulta Supabase y envía decisiones a la función `resolver_solicitud`; requiere las tablas, políticas y función configuradas en el proyecto. La base aún debe probarse con perfiles y datos de prueba. No existe integración con SAP ni SAN: no se despacha, bloquea ni cierra ningún documento en esos sistemas. La seguridad depende de la configuración y pruebas de permisos en Supabase.
 
-- Resumen de solicitudes y bandejas de autorización y Bodega.
-- Cambio de vista entre autorizador, Bodega y SAC.
-- Búsqueda, filtros por estado, detalle e historial.
-- Aprobación, rechazo y despacho simulados; los cambios se guardan en el almacenamiento local del navegador. Desde Historial se pueden restablecer los datos de ejemplo.
-
-## Estado del proyecto
-
-Este proyecto es un prototipo: no está conectado a SAP, SAN ni Supabase. Los roles son simulados y no constituyen autenticación ni permisos reales. Rechazar una solicitud no cierra documentos en SAP y marcar un despacho no registra movimientos reales.
-
-Antes de usarlo en producción se deben confirmar las API y reglas operativas, implementar autenticación y permisos, persistencia compartida, integración y pruebas. El bloqueo de despachos sin autorización debe aplicarse también en el sistema donde Bodega ejecuta el despacho.
+`index.html`, `src/main.js` y `css/styles.css` forman la aplicación Vite. `despachos-red.html` y `js/app.js` conservan el prototipo original desconectado.
